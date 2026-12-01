@@ -83,6 +83,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you right-click files or folders in File Explorer or Finder and choose \"Compress\", Dove Zip creates an archive in this format right next to them, without asking.';
 
   @override
+  String get settingsSectionAfterTask => 'When a Task Finishes';
+
+  @override
+  String get revealAfterTaskLabel =>
+      'Show the result in File Explorer or Finder';
+
+  @override
+  String get revealAfterTaskDescription =>
+      'After compressing in the app, the new archive is shown; after extracting, the extracted folder is opened. Right-click menu tasks don\'t open anything, since you\'re already looking at that folder.';
+
+  @override
+  String get revealInExplorerButton => 'Show in Explorer';
+
+  @override
+  String get revealInFinderButton => 'Show in Finder';
+
+  @override
+  String get revealInFileManagerButton => 'Open Folder';
+
+  @override
   String get defaultAppDescription =>
       'Open archives such as zip, 7z, rar and tar in Dove Zip when you double-click them.';
 

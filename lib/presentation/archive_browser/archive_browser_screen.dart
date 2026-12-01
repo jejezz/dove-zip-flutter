@@ -31,6 +31,7 @@ import '../theme/file_type_style.dart';
 import '../viewer/entry_viewer_screen.dart';
 import '../widgets/conflict_dialog.dart';
 import '../widgets/error_snackbar.dart';
+import '../widgets/task_done_snackbar.dart';
 import '../widgets/extract_progress_dialog.dart';
 import '../widgets/password_prompt_dialog.dart';
 import 'extract_mode_bar.dart';
@@ -642,12 +643,10 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
       _clearSelection(); // 해제가 끝났으니 선택 상태를 정리한다(성공 시에만)
       final destinationPath = result.destination.toFilePath();
       if (result.failures.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context).extractCompleted(destinationPath),
-            ),
-          ),
+        showTaskDoneSnackBar(
+          context,
+          AppLocalizations.of(context).extractCompleted(destinationPath),
+          RevealFolder(destinationPath),
         );
       } else {
         // 손상된 항목이 있어도 나머지는 전부 풀렸다(PLAN.md 1.2 "손상된
@@ -661,6 +660,7 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
         final detail =
             result.failures.map((f) => '- ${describeFailure(l10n, f)}').join('\n');
         showErrorSnackBar(context, '$summary\n$detail');
+        unawaited(revealIfEnabled(RevealFolder(destinationPath)));
       }
     } on OperationCancelledException {
       if (!mounted) return;

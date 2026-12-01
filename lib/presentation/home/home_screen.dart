@@ -27,6 +27,7 @@ import '../../settings/settings_dialog.dart';
 import '../widgets/error_snackbar.dart';
 import 'recent_archives_provider.dart';
 import '../widgets/error_message.dart';
+import '../widgets/task_done_snackbar.dart';
 import '../../window/focus_tint.dart';
 
 /// macOS 쪽 두 가지 네이티브 이벤트를 받는 채널(`ServicesBridge.swift`가
@@ -143,8 +144,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
       if (!mounted) return;
       Navigator.of(context).pop(); // 진행률 다이얼로그
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).compressCompleted(destination.toFilePath()))),
+      showTaskDoneSnackBar(
+        context,
+        AppLocalizations.of(context).compressCompleted(destination.toFilePath()),
+        RevealItem(destination.toFilePath()),
       );
     } on OperationCancelledException {
       if (mounted) Navigator.of(context).pop();
