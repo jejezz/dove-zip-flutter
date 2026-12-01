@@ -69,7 +69,8 @@ void main() {
     await _pumpDialog(tester, sources, CreateArchive(_FakeWriter()));
 
     expect(find.text('대상: photo.jpg, report.pdf (2개)'), findsOneWidget);
-    expect(find.textContaining('/tmp/photo.zip'), findsOneWidget);
+    // 화면은 OS 경로로 보여 준다 — Windows에선 \tmp\photo.zip.
+    expect(find.textContaining(Uri.file('/tmp/photo.zip').toFilePath()), findsOneWidget);
   });
 
   testWidgets('포맷을 바꾸면 저장 위치 확장자도 같이 바뀐다', (tester) async {
@@ -80,7 +81,7 @@ void main() {
     await tester.tap(find.text('TAR.GZ').last);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('/tmp/photo.tar.gz'), findsOneWidget);
+    expect(find.textContaining(Uri.file('/tmp/photo.tar.gz').toFilePath()), findsOneWidget);
   });
 
   testWidgets('취소를 누르면 라이터를 부르지 않고 닫힌다', (tester) async {
