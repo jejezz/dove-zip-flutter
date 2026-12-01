@@ -149,6 +149,17 @@ void main() {
     // AppBar 제목으로 미리보기 화면(EntryViewerScreen)에 도착했는지 확인 —
     // 세부 렌더링(텍스트/이미지/폴백)은 archive_browser_screen_preview_test.dart가 맡는다.
     expect(find.widgetWithText(AppBar, 'root.txt'), findsOneWidget);
+
+    // 텍스트 뷰어가 파일을 다 읽어 닫을 때까지 기다린다 — 읽기의 뒷부분은
+    // pump로만 진행되는데, Windows는 열린 파일을 지우지 못해 tearDown의
+    // 임시 폴더 삭제가 실패한다.
+    await tester.runAsync(() async {
+      for (var i = 0; i < 50 && find.text('fake preview content').evaluate().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump();
+      }
+    });
+    expect(find.text('fake preview content'), findsOneWidget);
   });
 
   testWidgets('닫기 버튼을 누르면 화면이 pop된다', (tester) async {
