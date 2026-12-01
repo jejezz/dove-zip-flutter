@@ -242,6 +242,42 @@ abstract class AppLocalizations {
   /// **'탐색기·Finder에서 파일이나 폴더를 우클릭해 \"압축하기\"를 누르면, 창을 띄우지 않고 이 형식으로 같은 폴더에 바로 만듭니다.'**
   String get quickCompressDescription;
 
+  /// No description provided for @settingsSectionAfterTask.
+  ///
+  /// In ko, this message translates to:
+  /// **'작업이 끝나면'**
+  String get settingsSectionAfterTask;
+
+  /// No description provided for @revealAfterTaskLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'결과 위치를 탐색기·Finder로 열기'**
+  String get revealAfterTaskLabel;
+
+  /// No description provided for @revealAfterTaskDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱에서 압축하면 만든 파일을, 압축을 풀면 푼 폴더를 바로 보여 줍니다. 우클릭 메뉴로 한 작업은 이미 그 폴더를 보고 있으므로 열지 않습니다.'**
+  String get revealAfterTaskDescription;
+
+  /// No description provided for @revealInExplorerButton.
+  ///
+  /// In ko, this message translates to:
+  /// **'탐색기에서 보기'**
+  String get revealInExplorerButton;
+
+  /// No description provided for @revealInFinderButton.
+  ///
+  /// In ko, this message translates to:
+  /// **'Finder에서 보기'**
+  String get revealInFinderButton;
+
+  /// No description provided for @revealInFileManagerButton.
+  ///
+  /// In ko, this message translates to:
+  /// **'폴더 열기'**
+  String get revealInFileManagerButton;
+
   /// No description provided for @defaultAppDescription.
   ///
   /// In ko, this message translates to:

@@ -83,6 +83,25 @@ class AppLocalizationsKo extends AppLocalizations {
       '탐색기·Finder에서 파일이나 폴더를 우클릭해 \"압축하기\"를 누르면, 창을 띄우지 않고 이 형식으로 같은 폴더에 바로 만듭니다.';
 
   @override
+  String get settingsSectionAfterTask => '작업이 끝나면';
+
+  @override
+  String get revealAfterTaskLabel => '결과 위치를 탐색기·Finder로 열기';
+
+  @override
+  String get revealAfterTaskDescription =>
+      '앱에서 압축하면 만든 파일을, 압축을 풀면 푼 폴더를 바로 보여 줍니다. 우클릭 메뉴로 한 작업은 이미 그 폴더를 보고 있으므로 열지 않습니다.';
+
+  @override
+  String get revealInExplorerButton => '탐색기에서 보기';
+
+  @override
+  String get revealInFinderButton => 'Finder에서 보기';
+
+  @override
+  String get revealInFileManagerButton => '폴더 열기';
+
+  @override
   String get defaultAppDescription =>
       'zip, 7z, rar, tar 같은 압축파일을 더블클릭하면 Dove Zip으로 열리게 합니다.';
 

@@ -17,6 +17,7 @@ import '../../l10n/app_localizations.dart';
 import '../widgets/compress_progress_dialog.dart';
 import '../widgets/error_snackbar.dart';
 import '../widgets/error_message.dart';
+import '../widgets/task_done_snackbar.dart';
 
 /// 새 압축 만들기 다이얼로그 (UI_UX.md 6.3).
 ///
@@ -218,6 +219,8 @@ class _CompressDialogState extends State<CompressDialog> {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);
       String resultSuffix = '';
+      // 분할했으면 목적지 파일은 없다 — 첫 조각을 골라 보여 준다.
+      var revealPath = _destination.toFilePath();
       try {
         // 분할했으면 실제 목적지 파일은 없고 "destination.001" 등 조각만
         // 있다 — 조각들을 찾아 크기를 합산하고 개수를 완료 메시지에 덧붙인다.
@@ -235,6 +238,7 @@ class _CompressDialogState extends State<CompressDialog> {
         resultSuffix = _compressionRatioLabel(l10n, compressedSize);
         if (splitParts.isNotEmpty) {
           resultSuffix += l10n.splitVolumesCreated(splitParts.length);
+          revealPath = splitParts.first.path;
         }
       } catch (_) {
         // 무시 — 부가 정보 없이 완료 메시지만 보여준다.
@@ -243,12 +247,10 @@ class _CompressDialogState extends State<CompressDialog> {
       if (!mounted) return;
       Navigator.of(context).pop(); // 진행률 다이얼로그 닫기
       Navigator.of(context).pop(); // CompressDialog 자체 닫기
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            '${l10n.compressCompleted(_destination.toFilePath())}$resultSuffix',
-          ),
-        ),
+      showTaskDoneSnackBar(
+        context,
+        '${l10n.compressCompleted(_destination.toFilePath())}$resultSuffix',
+        RevealItem(revealPath),
       );
     } on OperationCancelledException {
       if (!mounted) return;

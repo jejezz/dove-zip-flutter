@@ -21,6 +21,7 @@ import '../widgets/conflict_dialog.dart';
 import '../widgets/error_message.dart';
 import '../widgets/name_prompt_dialog.dart';
 import '../widgets/password_prompt_dialog.dart';
+import '../widgets/task_done_snackbar.dart';
 
 /// 탐색기 우클릭 메뉴("압축하기"/"알아서 풀기")를 창 없이 처리한다 —
 /// Windows 기본 압축처럼 사용자가 거의 눈치채지 못하게 (PLAN.md 1.4).
@@ -107,6 +108,9 @@ class _QuickTaskScreenState extends State<QuickTaskScreen> {
 
   /// 끝났는데 알려야 할 것 — 오류, 손상 항목. null이면 조용히 끝낸다.
   String? _message;
+
+  /// 마지막으로 푼 폴더 — 알림 창에 그곳을 여는 단추를 단다.
+  String? _lastDestination;
 
   @override
   void initState() {
@@ -256,6 +260,7 @@ class _QuickTaskScreenState extends State<QuickTaskScreen> {
       final folder = targets?[i].destination;
       final (result, used) = await _withPassword(password, (pw) => _extractOne(handle, pw, folder));
       password = used; // 같은 비밀번호로 묶은 여러 압축파일을 한 번만 묻는다.
+      _lastDestination = result.destination.toFilePath();
       if (result.failures.isNotEmpty && mounted) {
         final detail = result.failures.map((f) => '- ${describeFailure(l10n, f)}').join('\n');
         summaries.add(
@@ -316,6 +321,13 @@ class _QuickTaskScreenState extends State<QuickTaskScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
+                      if (_lastDestination case final destination?) ...[
+                        TextButton(
+                          onPressed: () => unawaited(revealTarget(RevealFolder(destination))),
+                          child: Text(revealButtonLabel(l10n)),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
                       TextButton(
                         onPressed: () => Clipboard.setData(ClipboardData(text: message)),
                         child: Text(l10n.copyButton),
