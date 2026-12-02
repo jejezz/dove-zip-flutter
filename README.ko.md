@@ -108,7 +108,7 @@ flutter test
 
 ## 크레딧
 
-- 글꼴: [서울남산체](https://www.seoul.go.kr/seoul/font.do) (서울특별시, 공공누리 제1유형)
+- 글꼴: [고운돋움](https://www.seoul.go.kr/seoul/font.do) (서울특별시, 공공누리 제1유형)
 - 아이콘: [Icons8](https://icons8.com)
 - 7Z/RAR 해제: [koni_archive](https://github.com/zenbaku/koni_archive) (MIT)
 

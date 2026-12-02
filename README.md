@@ -110,7 +110,7 @@ platform. Details: [`docs/RELEASE.md`](docs/RELEASE.md). Rules: [application-rel
 
 ## Credits
 
-- Font: [SeoulNamsan](https://www.seoul.go.kr/seoul/font.do) (Seoul Metropolitan Government, KOGL Type 1)
+- Font: [GowunDodum](https://www.seoul.go.kr/seoul/font.do) (Seoul Metropolitan Government, KOGL Type 1)
 - Icons: [Icons8](https://icons8.com)
 - 7Z/RAR decoding: [koni_archive](https://github.com/zenbaku/koni_archive) (MIT)
 
