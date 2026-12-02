@@ -89,7 +89,7 @@ Icons**, **포맷/파일 아이콘은 `flutter_svg` + icons8 컬러 SVG**
 ## 5. 타이포그래피
 
 daylight와 완전히 동일한 정책을 이식한다:
-- UI 크롬: 커스텀 폰트 **SeoulNamsan** (Light/Regular/Bold/ExtraBold) 재사용
+- UI 크롬: 커스텀 폰트 **GowunDodum** (Regular 400 하나, 굵은 글씨는 합성) 재사용
 - 압축파일/항목 이름: 시스템 기본 폰트(임의 유니코드 파일명 커버리지 확보 목적)
 - 크기: 리스트 행 13 / 컬럼 헤더 11.5(medium) / 상태바 11 / 다이얼로그 제목
   16(bold) — 단, `ExtractModeBar`의 버튼 라벨은 14(semibold)로 daylight 기준보다

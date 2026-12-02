@@ -349,7 +349,7 @@ core/           OperationQueue, 취소 토큰, 에러 타입 등 daylight와 공
   아이콘은 icons8에서 동일 스타일로 추가 수급
 - UI 크롬 아이콘(`assets/icons/ui/*`)도 톤 유지를 위해 재사용, 압축 특화
   신규 아이콘(비밀번호 잠금, 압축 레벨 슬라이더, 분할 볼륨)만 추가
-- 폰트(SeoulNamsan)·다국어(ARB/gen-l10n) 구조도 동일하게 이식
+- 폰트(GowunDodum)·다국어(ARB/gen-l10n) 구조도 동일하게 이식
 - 화면 구성은 daylight의 2-pane과 달리 **단일 패널 + 압축파일 탐색 트리**
   형태(WinRAR/Keka류 UX)로, 상세 레이아웃은 별도 UI_UX.md에서 설계
 
