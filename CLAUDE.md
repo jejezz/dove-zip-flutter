@@ -26,3 +26,6 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   `tool/readme/capture.sh`로 찍는다. 릴리스 절차는 `docs/RELEASE.md`.
 - 아이콘은 `assets/icon/source_glyph.png`를 바꾸고
   `python3 tool/icon/generate_icons.py`로 다시 만든다. 손으로 고치지 않는다.
+  압축 파일 아이콘(탐색기·Finder가 연결된 압축 파일에 보여 주는 것)은
+  `python3 tool/icon/generate_file_icons.py`로 만든다 — 글리프를 바꾸면
+  이것도 다시 돌린다.

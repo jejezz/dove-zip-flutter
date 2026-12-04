@@ -95,7 +95,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; The extension list matches CFBundleDocumentTypes in macos/Runner/Info.plist
 ; and lib/domain/repositories/default_app_registrar.dart (a test checks).
 Root: HKA; Subkey: "Software\Classes\DoveZip.Archive"; ValueType: string; ValueData: "{#MyAppName} Archive"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\DoveZip.Archive\DefaultIcon"; ValueType: string; ValueData: "{app}\{#MyAppExeName},0"
+; Archives get their own file icon (IDI_ARCHIVE_ICON in windows/runner/
+; resource.h), not the app's, so they read as files in Explorer.
+Root: HKA; Subkey: "Software\Classes\DoveZip.Archive\DefaultIcon"; ValueType: string; ValueData: "{app}\{#MyAppExeName},-102"
 Root: HKA; Subkey: "Software\Classes\DoveZip.Archive\shell\open\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#MyAppName}"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\{#MyAppExeName}\shell\open\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""

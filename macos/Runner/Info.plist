@@ -25,6 +25,8 @@
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Archive</string>
+			<key>CFBundleTypeIconFile</key>
+			<string>ArchiveIcon</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
