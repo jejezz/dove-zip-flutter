@@ -77,6 +77,22 @@ void main() {
     expect(rc, contains('LANGUAGE LANG_KOREAN, SUBLANG_KOREAN'));
   });
 
+  test('압축 파일 아이콘은 앱 아이콘이 아니라 Runner.rc의 IDI_ARCHIVE_ICON이다', () {
+    final id = resourceId('IDI_ARCHIVE_ICON');
+    expect(id, isNot(resourceId('IDI_APP_ICON')));
+    expect(iss, contains(r'DoveZip.Archive\DefaultIcon"; ValueType: string; ValueData: "{app}\{#MyAppExeName},-' '$id"'));
+    expect(RegExp(r'IDI_ARCHIVE_ICON\s+ICON\s+"resources\\\\archive_icon\.ico"').hasMatch(rc), isTrue);
+    expect(File('windows/runner/resources/archive_icon.ico').existsSync(), isTrue);
+  });
+
+  test('macOS 압축 파일 아이콘은 Info.plist가 가리키고 번들에 들어간다', () {
+    final plist = File('macos/Runner/Info.plist').readAsStringSync();
+    final pbxproj = File('macos/Runner.xcodeproj/project.pbxproj').readAsStringSync();
+    expect(RegExp(r'<key>CFBundleTypeIconFile</key>\s*<string>ArchiveIcon</string>').hasMatch(plist), isTrue);
+    expect(File('macos/Runner/ArchiveIcon.icns').existsSync(), isTrue);
+    expect(pbxproj, contains('/* ArchiveIcon.icns in Resources */,'));
+  });
+
   test('resource.h는 ASCII만 쓴다 (MSVC가 949 코드 페이지에서 경고를 오류로 본다)', () {
     expect(resourceH.codeUnits.every((c) => c < 128), isTrue);
   });
