@@ -446,7 +446,8 @@ abstract class FileViewer {
   ubuntu-latest)에서 소스 빌드 → `macos/`, `windows/`, `linux/` 각 러너 디렉터리에
   사전 빌드된 바이너리로 커밋(또는 릴리스 아티팩트로 다운로드 스크립트 실행) —
   daylight가 Flutter 표준 스캐폴드만 썼던 것과 달리 이 앱은 네이티브 빌드 스텝이
-  CI에 추가된다
+  CI에 추가된다 (2026-12-08: 데스크톱 릴리스는 로컬 `scripts/package.sh`로 바뀌었다.
+  릴리스 빌드에 네이티브 단계가 필요하면 그 스크립트의 `app_before_build`에 넣는다)
 - Rust: `flutter_rust_bridge_codegen`이 생성한 바인딩 + `cargo build --release`
   결과물(각 플랫폼 타겟 트리플)을 동일한 방식으로 벤더링
 - 개발 중(로컬 `flutter run`)에는 사전 빌드된 바이너리를 그대로 쓰거나, Rust는

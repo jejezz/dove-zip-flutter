@@ -36,9 +36,9 @@ void main() {
       expect(capabilities, associatedExtensions);
     });
 
-    test('릴리스 워크플로가 만드는 .desktop의 MimeType', () {
-      final workflow = File('.github/workflows/release.yml').readAsStringSync();
-      final line = RegExp(r'^\s*MimeType=(.*)$', multiLine: true).firstMatch(workflow)!.group(1)!;
+    test('릴리스 스크립트가 만드는 .desktop의 MimeType', () {
+      final script = File('scripts/package.sh').readAsStringSync();
+      final line = RegExp(r'^DESKTOP_MIME_TYPES="(.*)"\r?$', multiLine: true).firstMatch(script)!.group(1)!;
       expect(line, '${linuxMimeTypes.join(';')};');
     });
   });
