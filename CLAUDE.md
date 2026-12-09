@@ -24,10 +24,6 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - README는 `README.md`(영어)와 `README.ko.md`(한국어)를 같은 내용으로
   유지하고 `python3 tool/readme/check_readme.py`로 검사한다. 스크린샷은
   `tool/readme/capture.sh`로 찍는다. 릴리스 절차는 `docs/RELEASE.md`.
-- 데스크톱 릴리스는 로컬 방식(`scripts/package.sh`, conventions/workflow.md
-  "로컬 방식")이다. 태그를 `main`에 푸시한 뒤 OS마다 태그에서
-  `scripts/package.sh --upload vX.Y.Z`(Windows는 Git Bash), 모두 올린 뒤
-  `gh release edit vX.Y.Z --draft=false`.
 - 아이콘은 `assets/icon/source_glyph.png`를 바꾸고
   `python3 tool/icon/generate_icons.py`로 다시 만든다. 손으로 고치지 않는다.
   압축 파일 아이콘(탐색기·Finder가 연결된 압축 파일에 보여 주는 것)은

@@ -103,8 +103,8 @@ flutter test
 [`UI_UX.md`](UI_UX.md)(화면, 컴포넌트, 테마), [`PLAN.md`](PLAN.md)(기능, 포맷 매트릭스, 우선순위 —
 완료·보류 항목의 기준). Flutter와 Riverpod으로 만들었고, 문자열은 `lib/l10n/`의 ARB 파일(`gen-l10n`)입니다.
 
-릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그 → OS마다 `scripts/package.sh --upload vX.Y.Z`
-→ 초안 릴리스 게시. 자세한 절차: [`docs/RELEASE.md`](docs/RELEASE.md). 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. CI가 모든 플랫폼을 빌드·서명해서
+올립니다. 자세한 절차: [`docs/RELEASE.md`](docs/RELEASE.md). 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## 크레딧
 
