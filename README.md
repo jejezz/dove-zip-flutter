@@ -105,7 +105,7 @@ during implementation), [`UI_UX.md`](UI_UX.md) (screens, components, theme), [`P
 (features, format matrix, priorities — the source of truth for what's done and what's deferred).
 Built with Flutter and Riverpod; strings are ARB files under `lib/l10n/` (`gen-l10n`).
 
-Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z` — CI builds, signs and publishes every
+Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z`; running `gh workflow run release.yml --ref vX.Y.Z -f publish=true` on that tag (Daylight Taskbench does it) builds, signs and publishes every
 platform. Details: [`docs/RELEASE.md`](docs/RELEASE.md). Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## Credits
