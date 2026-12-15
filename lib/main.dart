@@ -12,6 +12,7 @@ import 'about/extra_licenses.dart';
 import 'app_identity.dart';
 import 'application/launch_request.dart';
 import 'data/launch_spool.dart';
+import 'interop/app_registry.dart';
 import 'l10n/app_localizations.dart';
 import 'presentation/home/home_screen.dart';
 import 'presentation/quick/quick_task_screen.dart';
@@ -37,6 +38,7 @@ Future<void> main(List<String> args) async {
   }
 
   registerExtraLicenses();
+  _registerForOtherApps();
 
   // 저장해 둔 크기·위치로 창을 연다 (UI_UX.md 9장).
   Future<void> Function()? showWindow;
@@ -61,6 +63,21 @@ Future<void> main(List<String> args) async {
     final show = showWindow;
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(show()));
   }
+}
+
+/// 다른 Daylight 앱이 이 앱을 찾아 부를 수 있게 등록 파일에 적는다. 명령줄로
+/// 맡을 수 있는 `--compress-here`·`--extract-here`는 Windows 에서만 처리하므로
+/// 능력도 Windows 에서만 알린다.
+void _registerForOtherApps() {
+  if (!Platform.isWindows || Platform.environment.containsKey('FLUTTER_TEST')) return;
+  AppRegistry().register(
+    RegisteredApp(
+      id: 'dove-zip',
+      name: AppIdentity.displayName,
+      exe: Platform.resolvedExecutable,
+      capabilities: const {'compress', 'extract'},
+    ),
+  );
 }
 
 /// 탐색기는 고른 항목마다 프로세스를 따로 띄운다 — 하나로 모은 뒤(나머지는

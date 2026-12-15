@@ -29,3 +29,11 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   압축 파일 아이콘(탐색기·Finder가 연결된 압축 파일에 보여 주는 것)은
   `python3 tool/icon/generate_file_icons.py`로 만든다 — 글리프를 바꾸면
   이것도 다시 돌린다.
+
+## 앱 간 연동 (Daylight 앱끼리)
+
+- 실행할 때 공용 등록 파일(Windows `%APPDATA%\Daylight\apps.json`)에 이 앱의 실행 파일
+  경로와 능력(`compress`, `extract`)을 적는다 — `lib/interop/app_registry.dart`. 이 파일은
+  다른 Daylight 앱과 똑같이 둔다. 등록은 Windows 에서만 한다(명령줄 처리가 Windows 전용).
+- 다른 앱은 탐색기 우클릭 메뉴와 같은 명령줄(`--compress-here`, `--extract-here`)로 이 앱을 부른다.
+  이 플래그를 바꾸면 daylight-commander 의 `dove_zip_bridge.dart` 도 같이 고친다.
