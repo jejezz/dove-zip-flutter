@@ -24,11 +24,11 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 - README는 `README.md`(영어)와 `README.ko.md`(한국어)를 같은 내용으로
   유지하고 `python3 tool/readme/check_readme.py`로 검사한다. 스크린샷은
   `tool/readme/capture.sh`로 찍는다. 릴리스 절차는 `docs/RELEASE.md`.
-- 아이콘은 `assets/icon/source_glyph.png`를 바꾸고
-  `python3 tool/icon/generate_icons.py`로 다시 만든다. 손으로 고치지 않는다.
-  압축 파일 아이콘(탐색기·Finder가 연결된 압축 파일에 보여 주는 것)은
-  `python3 tool/icon/generate_file_icons.py`로 만든다 — 글리프를 바꾸면
-  이것도 다시 돌린다.
+- 아이콘은 방식 2(대표 모양 + 발자국 도장)다. 압축 파일을 맡는 앱이라 앱 아이콘과
+  압축 파일 아이콘(탐색기·Finder가 연결된 압축 파일에 보여 주는 것)이 같은 그림을 쓴다.
+  `python3 tool/icon/make_dove_zip_icon.py`가 둘 다 만든다. 손으로 고치지 않는다.
+  비둘기 원본은 `assets/icon/source_prop.png`이고 `source_glyph.png`는 결과물이다.
+  공통 파일 `generate_icons.py`는 직접 실행하지 않는다(옛 보라색 판 아이콘으로 덮어쓴다).
 
 ## 앱 간 연동 (Daylight 앱끼리)
 

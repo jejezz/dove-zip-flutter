@@ -17,7 +17,7 @@ abstract final class AppIdentity {
 
   static const licenseName = 'MIT License';
 
-  /// 256px 사본 — tool/icon/generate_icons.py가 만든다.
+  /// 256px 사본 — tool/icon/make_dove_zip_icon.py가 만든다.
   static const iconAsset = 'assets/icon/app_icon.png';
 
   static const copyright = 'Copyright © $firstReleaseYear $copyrightHolder';
