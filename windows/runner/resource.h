@@ -3,7 +3,7 @@
 // Used by Runner.rc
 //
 #define IDI_APP_ICON                    101
-// Archive file icon (tool/icon/generate_file_icons.py): installer/windows/
+// Archive file icon (tool/icon/make_dove_zip_icon.py): installer/windows/
 // app.iss sets DefaultIcon to "dove_zip.exe,-102". Keep the id in sync.
 #define IDI_ARCHIVE_ICON                102
 
