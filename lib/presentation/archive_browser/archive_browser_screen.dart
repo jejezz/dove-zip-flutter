@@ -24,7 +24,7 @@ import '../../domain/entities/archive_handle.dart';
 import '../../domain/entities/extract_destination_mode.dart';
 import '../../domain/entities/extract_progress.dart';
 import '../../domain/repositories/archive_reader.dart'
-    show ArchivePasswordRequiredException;
+    show DamagedArchiveException, ArchivePasswordRequiredException;
 import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../theme/file_type_style.dart';
@@ -318,11 +318,7 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
       // 미리보기 경로로 계속 진행한다 — 이미 꺼낸 [tempUri]를 그대로
       // 재사용하니 다시 압축을 풀지 않는다.
       //
-      // 알려진 한계: `archive` 패키지의 Zip/TarDecoder는 매직 바이트가
-      // 전혀 없는 데이터도 에러 없이 "항목 0개"로 관대하게 디코딩한다 —
-      // 그래서 이름만 `.zip`/`.tar`인 진짜 깨진 파일은 에러 대신 빈
-      // 압축파일로 열린다. 최상위 "열기"를 포함해 이 앱 전체가 이미
-      // 겪는 특성이라 드릴다운만의 문제는 아니다.
+      // 이름만 압축파일이거나 손상된 파일(DamagedArchiveException)도 같다.
       if (FormatRegistry.detectFromFileName(entry.name) != null) {
         try {
           final nestedHandle = await _withPasswordRetry(
@@ -338,6 +334,8 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
           return;
         } on UnsupportedArchiveFormatException {
           // 이 형식은 아직 못 읽는다 — 아래 평소 미리보기로 계속 진행.
+          if (!mounted) return;
+        } on DamagedArchiveException {
           if (!mounted) return;
         }
       }

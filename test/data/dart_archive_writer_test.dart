@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:dove_zip/core/cancel_token.dart';
 import 'package:dove_zip/data/dart_archive_writer.dart';
 import 'package:dove_zip/domain/entities/archive_entry.dart';

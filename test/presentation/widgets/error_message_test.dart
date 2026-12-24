@@ -21,6 +21,10 @@ void main() {
     expect(describeError(ko, const UnsupportedArchiveFormatException('a.lzh')), contains('a.lzh'));
     expect(describeError(en, const UnsupportedArchiveFormatException('a.lzh')),
         'Unknown or not yet supported archive format: a.lzh');
+    expect(describeError(ko, const DamagedArchiveException('a.zip')),
+        '손상되었거나 압축 파일이 아닙니다: a.zip');
+    expect(describeError(en, const EntryOutsideDestinationException('../a')),
+        'Not extracted, because its path points outside the destination folder.');
     expect(describeError(ko, const ArchivePasswordRequiredException('secret.txt')),
         '"secret.txt" 항목에 비밀번호가 필요하거나 비밀번호가 틀렸습니다.');
   });

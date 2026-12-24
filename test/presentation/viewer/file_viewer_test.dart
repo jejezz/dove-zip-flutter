@@ -6,6 +6,8 @@ import 'package:dove_zip/presentation/viewer/file_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/pump_until_found.dart';
+
 /// 1x1 투명 PNG (base64) — 이미지 뷰어가 실제로 디코딩할 수 있는 최소
 /// 유효 이미지가 필요해서 사용한다.
 const _tinyPngBase64 =
@@ -56,10 +58,8 @@ void main() {
 
       await tester.runAsync(() async {
         await pumpTextViewer(tester, file);
-        await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        await tester.pump();
       });
+      await pumpUntilFound(tester, find.byType(SelectableText));
 
       expect(find.text('안녕하세요'), findsOneWidget);
     });
@@ -71,10 +71,8 @@ void main() {
 
       await tester.runAsync(() async {
         await pumpTextViewer(tester, file);
-        await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        await tester.pump();
       });
+      await pumpUntilFound(tester, find.byType(SelectableText));
 
       // 에러 화면이 아니라 정상적으로 SelectableText가 떴는지만 확인한다
       // (Latin-1 결과 자체의 정확한 글자 비교는 의미가 적다).

@@ -14,6 +14,8 @@ import 'package:dove_zip/core/encoding/filename_encoding.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../support/pump_until_found.dart';
+
 /// 이 파일은 폴더 탐색/닫기 같은 순수 UI 동작만 확인한다 — 미리보기
 /// 자체의 상세 동작(텍스트/이미지/폴백)은
 /// archive_browser_screen_preview_test.dart가 맡는다. 그래도
@@ -135,30 +137,16 @@ void main() {
     // 탭이 실제 dart:io 파일 읽기(EntryViewerScreen의 텍스트 뷰어)로
     // 이어지므로 tester.runAsync 밖에서는 pump()만으로 끝나지 않는다
     // (daylight-commander-flutter의 archive_viewer_screen_test.dart에서
-    // 이미 발견된 동일한 함정 — PLAN.md 8번 항목 참고). pumpAndSettle은
-    // 실제 비동기 I/O와 섞이면 안정적으로 멈추지 않아, 고정 횟수의
-    // pump로 대신한다.
-    await tester.runAsync(() async {
-      await tester.tap(find.text('root.txt'));
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+    // 이미 발견된 동일한 함정 — PLAN.md 8번 항목 참고). 텍스트 뷰어가 파일을
+    // 다 읽어 닫을 때까지 기다린다 — Windows는 열린 파일을 지우지 못해
+    // tearDown의 임시 폴더 삭제가 실패한다.
+    await tester.tap(find.text('root.txt'));
+    await pumpUntilFound(tester, find.text('fake preview content'));
 
     // AppBar 제목으로 미리보기 화면(EntryViewerScreen)에 도착했는지 확인 —
     // 세부 렌더링(텍스트/이미지/폴백)은 archive_browser_screen_preview_test.dart가 맡는다.
     expect(find.widgetWithText(AppBar, 'root.txt'), findsOneWidget);
 
-    // 텍스트 뷰어가 파일을 다 읽어 닫을 때까지 기다린다 — 읽기의 뒷부분은
-    // pump로만 진행되는데, Windows는 열린 파일을 지우지 못해 tearDown의
-    // 임시 폴더 삭제가 실패한다.
-    await tester.runAsync(() async {
-      for (var i = 0; i < 50 && find.text('fake preview content').evaluate().isEmpty; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        await tester.pump();
-      }
-    });
     expect(find.text('fake preview content'), findsOneWidget);
   });
 
