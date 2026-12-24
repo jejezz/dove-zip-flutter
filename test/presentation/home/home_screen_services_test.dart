@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/app_settings_scope.dart';
+import '../../support/pump_until_found.dart';
 
 /// macOS Finder의 "서비스" 메뉴(NSServices)와 파일 연결(더블클릭,
 /// `CFBundleDocumentTypes`) — 둘 다 `macos/Runner/Info.plist`에 등록하고
@@ -139,10 +140,8 @@ void main() {
     // 전담한다).
     await tester.runAsync(() async {
       _sendServiceCall('extractHere', [zipFile.path]);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
     });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    await pumpUntilFound(tester, find.widgetWithText(AppBar, 'sample.zip'));
 
     expect(find.widgetWithText(AppBar, 'sample.zip'), findsOneWidget);
   });
@@ -169,10 +168,8 @@ void main() {
     // 기다리는 평소 "열기" 경로라 이 테스트에서는 끝까지 settle되지 않는다.
     await tester.runAsync(() async {
       _sendServiceCall('openFiles', [zipFile.path]);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
     });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    await pumpUntilFound(tester, find.widgetWithText(AppBar, 'sample.zip'));
 
     expect(find.widgetWithText(AppBar, 'sample.zip'), findsOneWidget);
     // 더블클릭으로 연 것뿐이니 자동으로 해제되지는 않아야 한다 — 그건

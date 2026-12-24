@@ -11,6 +11,8 @@ import 'package:dove_zip/presentation/compress/compress_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/pump_until_found.dart';
+
 /// 실제 디스크에 쓰지 않고 `CompressDialog` → `CreateArchive` → 라이터로
 /// 이어지는 배선(진행률 다이얼로그, 완료/에러 처리)만 검증하는 가짜 라이터.
 /// 실제 압축 결과는 dart_archive_writer_test.dart가 맡는다.
@@ -104,15 +106,10 @@ void main() {
 
     gate.complete();
     // 완료 후 결과 파일 크기를 실제 dart:io로 읽어 압축률을 계산하므로
-    // (압축 진행 자체와 무관한, 앞서 이미 겪은 것과 같은 함정) runAsync +
-    // 고정 횟수 pump가 필요하다 — pumpAndSettle은 이 조합에서 안정적으로
+    // (압축 진행 자체와 무관한, 앞서 이미 겪은 것과 같은 함정)
+    // pumpUntilFound가 필요하다 — pumpAndSettle은 이 조합에서 안정적으로
     // 멈추지 않았다.
-    await tester.runAsync(() async {
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+    await pumpUntilFound(tester, find.textContaining('압축 생성 완료'));
 
     expect(find.text('압축 생성 중...'), findsNothing);
     expect(find.text('새 압축 만들기'), findsNothing); // 다이얼로그 자체도 닫힘

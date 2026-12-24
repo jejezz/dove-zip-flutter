@@ -5,6 +5,8 @@ import 'package:dove_zip/presentation/viewer/entry_viewer_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/pump_until_found.dart';
+
 void main() {
   late Directory tempDir;
 
@@ -26,10 +28,8 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: EntryViewerScreen(tempFilePath: file.path, name: 'note.txt'),
       ));
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      await tester.pump();
     });
+    await pumpUntilFound(tester, find.text('hello'));
 
     expect(find.text('note.txt'), findsOneWidget); // AppBar 제목
     expect(find.text('hello'), findsOneWidget); // TextFileViewer가 내용을 보여줌
