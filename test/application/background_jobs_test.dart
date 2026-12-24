@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:dove_zip/application/background_jobs.dart';
 import 'package:dove_zip/core/cancel_token.dart';
 import 'package:dove_zip/domain/entities/archive_entry.dart';

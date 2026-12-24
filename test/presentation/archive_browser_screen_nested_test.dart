@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:dove_zip/application/usecases/preview_archive_entry.dart';
 import 'package:dove_zip/core/cancel_token.dart';
 import 'package:dove_zip/domain/entities/archive_entry.dart';
@@ -15,6 +15,8 @@ import 'package:dove_zip/core/encoding/filename_encoding.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../support/pump_until_found.dart';
 
 /// PLAN.md 1.1 "중첩 압축 드릴다운" — 바깥 압축파일 안에 실제로 유효한
 /// 또 다른 zip이 들어있는 상황을 재현한다. `extractEntryToTemp`가 그
@@ -69,14 +71,9 @@ List<int> _sampleZipBytes(String innerName, String innerContent) {
   return ZipEncoder().encode(archive);
 }
 
-Future<void> _pumpAndTap(WidgetTester tester, String label) async {
-  await tester.runAsync(() async {
-    await tester.tap(find.text(label));
-    await tester.pump();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-  });
+Future<void> _tapAndWaitFor(WidgetTester tester, String label, Finder expected) async {
+  await tester.tap(find.text(label));
+  await pumpUntilFound(tester, expected);
 }
 
 void main() {
@@ -124,7 +121,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await _pumpAndTap(tester, 'nested.zip');
+    await _tapAndWaitFor(tester, 'nested.zip', find.text('inner.txt'));
 
     // 미리보기(EntryViewerScreen)가 아니라 또 다른 탐색 화면으로 들어가고,
     // 그 화면엔 안쪽 zip의 항목이 그대로 보여야 한다.
@@ -163,20 +160,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await _pumpAndTap(tester, 'disk.iso');
+    await _tapAndWaitFor(
+        tester, 'disk.iso', find.text('이 형식은 아직 미리보기를 지원하지 않습니다'));
 
     expect(find.widgetWithText(AppBar, 'disk.iso'), findsOneWidget);
     expect(find.text('이 형식은 아직 미리보기를 지원하지 않습니다'), findsOneWidget);
   });
 
   testWidgets(
-    '이름은 압축파일이지만 실제로 깨진 데이터면 빈 압축파일로 열린다(알려진 한계)',
+    '이름은 압축파일이지만 실제로 깨진 데이터면 평소 미리보기로 대체된다',
     (tester) async {
-      // archive 패키지의 ZipDecoder/TarDecoder는 매직 바이트가 전혀 없는
-      // 쓰레기 데이터도 에러 없이 "항목 0개"로 관대하게 디코딩한다 — 이
-      // 앱 전체(최상위 "열기" 포함)의 기존 특성이지 드릴다운이 새로
-      // 만든 문제가 아니다. 그래서 진짜로 깨진 zip 이름 파일은 에러
-      // 대신 빈 폴더로 열린다.
       final handle = ArchiveHandle(
         location: Uri.file('/tmp/outer.zip'),
         format: ArchiveFormat.zip,
@@ -203,10 +196,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await _pumpAndTap(tester, 'fake.zip');
+      await _tapAndWaitFor(
+          tester, 'fake.zip', find.text('이 형식은 아직 미리보기를 지원하지 않습니다'));
 
       expect(find.widgetWithText(AppBar, 'fake.zip'), findsOneWidget);
-      expect(find.text('빈 폴더입니다'), findsOneWidget);
+      expect(find.text('이 형식은 아직 미리보기를 지원하지 않습니다'), findsOneWidget);
     },
   );
 }

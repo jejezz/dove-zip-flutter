@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:dove_zip/application/drag_out_staging.dart';
 import 'package:dove_zip/application/usecases/extract_entries.dart';
 import 'package:dove_zip/application/usecases/open_archive.dart';

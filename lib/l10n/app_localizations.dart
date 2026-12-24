@@ -1070,6 +1070,18 @@ abstract class AppLocalizations {
   /// **'{fileName}의 압축 형식을 알 수 없거나 아직 지원하지 않습니다.'**
   String errorUnsupportedFormat(String fileName);
 
+  /// No description provided for @errorDamagedArchive.
+  ///
+  /// In ko, this message translates to:
+  /// **'손상되었거나 압축 파일이 아닙니다: {fileName}'**
+  String errorDamagedArchive(String fileName);
+
+  /// No description provided for @errorEntryOutsideDestination.
+  ///
+  /// In ko, this message translates to:
+  /// **'해제할 폴더 밖을 가리키는 경로라서 풀지 않았습니다.'**
+  String get errorEntryOutsideDestination;
+
   /// No description provided for @errorPasswordRequired.
   ///
   /// In ko, this message translates to:

@@ -623,6 +623,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String errorDamagedArchive(String fileName) {
+    return 'This file is damaged or isn\'t an archive: $fileName';
+  }
+
+  @override
+  String get errorEntryOutsideDestination =>
+      'Not extracted, because its path points outside the destination folder.';
+
+  @override
   String errorPasswordRequired(String entryPath) {
     return '\"$entryPath\" needs a password, or the password is wrong.';
   }

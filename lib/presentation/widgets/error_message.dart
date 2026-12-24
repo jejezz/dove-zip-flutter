@@ -19,6 +19,8 @@ import '../../l10n/app_localizations.dart';
 String describeError(AppLocalizations l10n, Object error) => switch (error) {
       OperationCancelledException() => l10n.errorCancelled,
       UnsupportedArchiveFormatException(:final fileName) => l10n.errorUnsupportedFormat(fileName),
+      DamagedArchiveException(:final fileName) => l10n.errorDamagedArchive(fileName),
+      EntryOutsideDestinationException() => l10n.errorEntryOutsideDestination,
       ArchivePasswordRequiredException(:final entryPath) => l10n.errorPasswordRequired(entryPath),
       SevenZipBlockTooLargeException() => l10n.errorSevenZipBlockTooLarge,
       MissingSplitVolumeException(:final fileName, missingIndex: final index?) =>

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:dove_zip/data/dart_archive_reader.dart';
 import 'package:dove_zip/domain/entities/archive_entry.dart';
 import 'package:flutter_test/flutter_test.dart';

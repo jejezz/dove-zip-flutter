@@ -162,6 +162,8 @@
   "commonClose": "Close",
   "errorCancelled": "The operation was cancelled.",
   "errorUnsupportedFormat": "Unknown or not yet supported archive format: {fileName}",
+  "errorDamagedArchive": "This file is damaged or isn't an archive: {fileName}",
+  "errorEntryOutsideDestination": "Not extracted, because its path points outside the destination folder.",
   "errorPasswordRequired": "\"{entryPath}\" needs a password, or the password is wrong.",
   "errorSplitVolumeMissing": "A split volume is missing (part {index} not found): {fileName}",
   "errorSevenZipBlockTooLarge": "This 7z block is too large for the built-in extractor (the file is not damaged). Install 7-Zip to extract it.",

@@ -605,6 +605,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String errorDamagedArchive(String fileName) {
+    return '손상되었거나 압축 파일이 아닙니다: $fileName';
+  }
+
+  @override
+  String get errorEntryOutsideDestination => '해제할 폴더 밖을 가리키는 경로라서 풀지 않았습니다.';
+
+  @override
   String errorPasswordRequired(String entryPath) {
     return '\"$entryPath\" 항목에 비밀번호가 필요하거나 비밀번호가 틀렸습니다.';
   }

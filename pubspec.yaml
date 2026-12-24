@@ -53,7 +53,7 @@ dependencies:
 
   # 압축/해제 — 스캐폴딩 단계 임시 백엔드. zip/tar 계열은 이 패키지가 담당.
   # ARCHITECTURE.md 4장의 libarchive(FFI)+Rust 백엔드로 이후 교체 예정.
-  archive: ^4.3.0
+  archive: ^4.8.0
 
   # 7z/RAR/ZSTD — 순수 Dart 구현(koni_archive 프로젝트, MIT). 네이티브
   # 백엔드가 아직 없어 임시로 채택했지만(PLAN.md 3장 포맷 매트릭스),

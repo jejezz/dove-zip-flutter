@@ -26,6 +26,27 @@ class ArchivePasswordRequiredException implements Exception {
   String toString() => 'Password required or wrong for "$entryPath"';
 }
 
+/// 확장자는 압축파일이지만 내용이 아니거나, 목록조차 읽을 수 없게 손상됐을 때.
+/// 항목 하나만 손상된 경우는 [ExtractFailure]로 남는다.
+class DamagedArchiveException implements Exception {
+  const DamagedArchiveException(this.fileName);
+
+  final String fileName;
+
+  @override
+  String toString() => 'Not an archive, or damaged beyond reading: $fileName';
+}
+
+/// 항목 경로가 해제할 폴더 밖을 가리켜(`..`, 드라이브 경로) 쓰지 않았을 때.
+class EntryOutsideDestinationException implements Exception {
+  const EntryOutsideDestinationException(this.entryPath);
+
+  final String entryPath;
+
+  @override
+  String toString() => 'Entry path points outside the destination folder: $entryPath';
+}
+
 /// 분할 압축(`name.zip.001`, `.002`, …)의 조각이 빠졌을 때. [missingIndex]가
 /// 있으면 그 번호의 조각이 없는 것이고, 없으면 조각을 하나도 찾지 못한 것이다.
 /// 이어붙인 바이트가 조용히 깨지는 대신 디코딩 전에 알린다.

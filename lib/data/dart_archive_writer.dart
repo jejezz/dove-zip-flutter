@@ -2,7 +2,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart';
+// 패키지도 ArchiveFormat이라는 이름을 내보낸다 — 앱의 것을 쓴다.
+import 'package:archive/archive.dart' hide ArchiveFormat;
 import 'package:koni_archive_core/koni_archive_core.dart' as koni;
 import 'package:koni_sevenz/koni_sevenz.dart' as koni_sevenz;
 import 'package:path/path.dart' as p;
