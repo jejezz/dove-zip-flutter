@@ -26,6 +26,7 @@ import '../../domain/entities/extract_progress.dart';
 import '../../domain/repositories/archive_reader.dart'
     show DamagedArchiveException, ArchivePasswordRequiredException;
 import '../../l10n/app_localizations.dart';
+import '../../window/window_title.dart';
 import '../theme/app_theme.dart';
 import '../theme/file_type_style.dart';
 import '../viewer/entry_viewer_screen.dart';
@@ -171,6 +172,9 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
   void initState() {
     super.initState();
     _handle = widget.handle;
+    unawaited(setWindowTitle(
+      file: FormatRegistry.stripSplitVolumeSuffix(p.basename(_handle.location.toFilePath())),
+    ));
     final autoMode = widget.autoExtractMode;
     if (autoMode != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -187,6 +191,7 @@ class _ArchiveBrowserScreenState extends ConsumerState<ArchiveBrowserScreen> {
     _dragOut?.cancelToken.cancel();
     _dragOut = null;
     _dragOutStatus.dispose();
+    unawaited(setWindowTitle());
     super.dispose();
   }
 
