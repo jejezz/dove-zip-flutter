@@ -15,6 +15,7 @@ import '../../application/usecases/open_archive.dart';
 import '../../core/cancel_token.dart';
 import '../../domain/entities/compress_progress.dart';
 import '../../domain/entities/compression_options.dart';
+import '../../window/app_bar_title.dart';
 import '../settings/quick_compress_format_provider.dart';
 import '../widgets/compress_progress_dialog.dart';
 import '../../data/format_registry.dart';
@@ -28,7 +29,6 @@ import '../widgets/error_snackbar.dart';
 import 'recent_archives_provider.dart';
 import '../widgets/error_message.dart';
 import '../widgets/task_done_snackbar.dart';
-import '../../window/focus_tint.dart';
 
 /// macOS 쪽 두 가지 네이티브 이벤트를 받는 채널(`ServicesBridge.swift`가
 /// 이 채널로 전달) — 보내는 쪽은 macOS뿐이다. Windows 탐색기 메뉴는
@@ -270,8 +270,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        flexibleSpace: const FocusTint(),
-        title: Text(l10n.appTitle),
+        title: AppBarTitle(name: l10n.appTitle),
         // conventions: 오른쪽 끝 순서는 테마 | 언어 | 정보, 전환은 체크 메뉴.
         actions: [
           IconButton(

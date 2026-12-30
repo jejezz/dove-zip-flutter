@@ -37,3 +37,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   다른 Daylight 앱과 똑같이 둔다. 등록은 Windows 에서만 한다(명령줄 처리가 Windows 전용).
 - 다른 앱은 탐색기 우클릭 메뉴와 같은 명령줄(`--compress-here`, `--extract-here`)로 이 앱을 부른다.
   이 플래그를 바꾸면 daylight-commander 의 `dove_zip_bridge.dart` 도 같이 고친다.
+
+## 제목 표시줄과 앱 바
+
+- 공통 규약 `conventions/title-bar.md` 적용(2026-12-30). OS가 그리는 제목 표시줄을 바로 아래 앱 바와 같은 색으로 잇고, 창 테두리는 구분선 색을 그 위에 섞어 그린다(`lib/window/title_bar_style.dart`, `windows/runner/title_bar.*`, `MainFlutterWindow.swift`의 `TitleBarStyle`). 제목은 숨기고 첫 화면 앱 바에 아이콘과 앱 이름을 둔다(`lib/window/app_bar_title.dart`). 압축 목록 화면의 앱 바에는 압축 파일 이름이 있고, 창 제목도 `파일 이름 - Dove Zip`으로 바뀐다(`lib/window/window_title.dart`). macOS는 **미확인**. `FocusTint`는 다시 넣지 않는다.
